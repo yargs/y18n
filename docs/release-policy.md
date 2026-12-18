@@ -8,6 +8,6 @@ The current release line gets all updates: features, bug fixes, and security upd
 
 | Version | First Release | Release Note                                               | Status      | End of Life |
 | ------- | ------------- | ---------------------------------------------------------- | ----------- | ----------- |
-| 5.x     | 2020-09-05    | [5.0.0](https://github.com/yargs/y18n/releases/tag/v5.0.0) | current     | -           |
-| 4.x     | 2017-10-11    | [4.0.0](https://github.com/yargs/y18n/releases/tag/v4.0.0) | end of life | 2021-09-05  |
-| <4      |               |                                                            | end of life |             |
+| 6.x     | 2026-12-20    | [6.0.0](https://github.com/yargs/y18n/releases/tag/v6.0.0) | current     | -           |
+| 5.x     | 2020-09-05    | [5.0.0](https://github.com/yargs/y18n/releases/tag/v5.0.0) | maintenance | 2027-12-20  |
+| <5      |               |                                                            | end of life |             |
