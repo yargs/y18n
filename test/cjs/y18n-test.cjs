@@ -1,6 +1,6 @@
 /* global describe, it */
 
-const assert = require('assert');
+const assert = require('node:assert');
 const y18n = require('../../index.mjs');
 
 describe('y18n', () => {

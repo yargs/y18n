@@ -1,6 +1,6 @@
-import {readFileSync, statSync, writeFile} from 'fs';
-import {format} from 'util';
-import {resolve} from 'path';
+import {readFileSync, statSync, writeFile} from 'node:fs';
+import {format} from 'node:util';
+import {resolve} from 'node:path';
 
 export default {
   fs: {

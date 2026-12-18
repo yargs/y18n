@@ -28,6 +28,9 @@ export default defineConfig([
     },
   },
 
+  // Import Node.js built-ins as `node:fs` rather than `fs`.
+  {rules: {'n/prefer-node-protocol': 'error'}},
+
   {
     files: ['**/*.ts'],
     extends: [tseslint.configs.recommended],
