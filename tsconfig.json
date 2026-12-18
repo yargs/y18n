@@ -1,27 +1,30 @@
 {
   "compilerOptions": {
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
+    // Language & modules
+    "target": "es2024",
+    "module": "nodenext",
+    "types": ["node"],
+
+    // Output
+    "rootDir": ".",
+    "outDir": "build",
     "declaration": true,
-    "forceConsistentCasingInFileNames": true,
-    "lib": ["es2018"],
+    "sourceMap": false,
     "noEmitOnError": true,
+
+    // Module syntax hygiene
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "libReplacement": false,
+
+    // Checks
+    "strict": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
-    "pretty": true,
-    "strict": true,
-    "outDir": "build",
-    "rootDir": ".",
-    "sourceMap": false,
-    "target": "es2019",
-    "moduleResolution": "node",
-    "module": "es2020"
+    "noImplicitOverride": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
   },
-  "include": [
-    "lib/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "lib/platform-shims/deno.ts"
-  ]
+  "include": ["lib/**/*.ts"],
+  "exclude": ["lib/platform-shims/deno.ts"]
 }
