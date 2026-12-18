@@ -19,7 +19,6 @@
   "repository": "yargs/y18n",
   "license": "ISC",
   "author": "Ben Coe <bencoe@gmail.com>",
-  "main": "./build/index.cjs",
   "scripts": {
     "check": "npm run check:lint && npm run check:format",
     "check:format": "prettier --check .",
@@ -33,7 +32,7 @@
     "coverage": "c8 report --check-coverage",
     "precompile": "rimraf build",
     "compile": "tsc",
-    "prepare": "npm run compile"
+    "prepack": "npm run compile"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
