@@ -8,7 +8,7 @@ on:
 env:
   CI: true
 jobs:
-  test:
+  test-release-nodes:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -19,7 +19,20 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --version
-      - run: npm install
+      - run: npm ci
+      - run: npm test
+  test-newest-node:
+    runs-on: ubuntu-latest
+    # Node 27 is initially alpha and may break for reasons beyond our control. Run the test but do not fail the workflow.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 27
+          allow-alpha: true
+      - run: node --version
+      - run: npm ci
       - run: npm test
   windows:
     runs-on: windows-latest
@@ -27,8 +40,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
-      - run: npm install
+          node-version: 26
+      - run: npm ci
       - run: npm test
   coverage:
     runs-on: ubuntu-latest
@@ -36,8 +49,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
-      - run: npm install
+          node-version: 26
+      - run: npm ci
       - run: npm test
       - run: npm run coverage
   deno:
@@ -47,7 +60,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: npm install
+      - run: npm ci
       - run: npm run compile
       - uses: denolib/setup-deno@4df079f84f6c4ef488b04806df9af59e51d09bfb # v2.3.0
       - run: |
